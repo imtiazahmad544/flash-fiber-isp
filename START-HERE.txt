@@ -1,0 +1,62 @@
+FLASH FIBER ISP MANAGEMENT SYSTEM v1.1.0 — START HERE
+======================================================
+
+1) DOUBLE-CLICK  RUN-Flash-Fiber.bat
+   - Needs Python 3.10+ (free, python.org — tick "Add to PATH").
+   - First run: creates a local .venv and a Desktop shortcut, then
+     launches immediately. Later launches from the shortcut skip
+     setup — no installation every time.
+   - Nothing else to install: Python standard library + SQLite only.
+   - Browser opens http://127.0.0.1:8017 (keep the black window open).
+   - The public homepage opens first. Staff/customers use Sign in.
+     Homepage reselling requests appear in Resellers for Owner
+     approval; connection enquiries appear in Leads & Installations.
+
+2) STARTING ACCOUNTS (change every password before real use)
+   owner      / Flash@123     Owner — 17 sections, purchase prices
+   billing    / Billing@123   Cashier (Billing Officer) — 11 sections
+   activation / Activate@123  Activation Officer — 9 sections
+   field1     / Field@123     Field Worker — 4 sections
+   tech1      / Tech@1234     Technician — 5 sections
+   network    / Network@123   Network Monitoring Officer — 5 sections
+   inventory  / Stock@123     Inventory Manager — 4 sections
+   auditor    / Auditor@123   Auditor — 17 read-only
+   reporting  / Report@123    Reporting Officer — 7 view-only (masked)
+   reseller1  / Reseller@123  Reseller — 16 own-tenant sections
+   customer   / Customer@123  Customer portal
+   The login page does not list these. Change passwords in
+   Settings & Backup (My account) and Staff & Roles (Edit).
+   Edit companies, deal prices, package sale/purchase prices and
+   subscribers to match your real business.
+
+3) EMPTY-DATABASE START (your own Owner account, nothing preloaded)
+   - Delete the data folder if it was created.
+   - Set environment variable FLASHFIBER_SEED=0 before starting, e.g.
+     in the .bat add a line:  set FLASHFIBER_SEED=0
+   - First screen asks you to create YOUR Owner account/password.
+
+4) SESSION RULES
+   - 45 minutes of inactivity signs you out (Owner can change the
+     minutes in Settings & Backup).
+   - Logout ends the session immediately. Pressing browser Back
+     after logout shows the sign-in page, never a logged-in screen.
+
+5) HONEST LIMITS (read before selling service with it)
+   - RADIUS / MikroTik enforcement runs through the adapter in
+     simulated mode until real FreeRADIUS/MikroTik credentials are
+     configured in Settings & Backup.
+   - Online payment verification (JazzCash/Easypaisa/Raast/bank/
+     1Bill/card) is manual verification by a second officer until
+     merchant API credentials exist. TID/vTID duplicate prevention
+     is enforced globally.
+   - Email alerts (2 days / 1 day / 4 hours + renewal) send through
+     SMTP once the Sender is configured in Email Alerts; otherwise
+     they are logged as simulated. Scheduling is enforced and
+     duplicate-free.
+   - Windows double-click run is your final test (built/tested on
+     Linux). Report any error text exactly as shown.
+
+6) BACKUP
+   Settings & Backup -> Create backup (data/backups folder).
+   Copy backups to a USB/drive regularly. Restore validates the
+   file and takes a safety backup of live data first.
